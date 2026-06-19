@@ -1,0 +1,195 @@
+/* ──────────────────────────────────────────────────────────────
+   Layout del consumidor (sin Tailwind). Las variables --* vienen
+   de @sitempro/ui/styles.css y se reutilizan aquí.
+   Réplica visual del shell de RelojCheck NubeMX.
+   ────────────────────────────────────────────────────────────── */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); }
+
+/* ── Shell: navbar arriba + sidebar a la izquierda + contenido ── */
+.rc-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--fg1);
+}
+
+/* ── Navbar superior (oscuro, como en producción) ── */
+.rc-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  background: var(--color-gray-900);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  z-index: 50;
+}
+.rc-navbar-left { display: flex; align-items: center; gap: 8px; }
+.rc-navbar-right { display: flex; align-items: center; gap: 10px; }
+.rc-hamburger {
+  display: flex; align-items: center; justify-content: center;
+  height: 36px; width: 36px;
+  border: 0; border-radius: 8px;
+  background: transparent; color: #fff;
+  cursor: pointer; transition: background .15s;
+}
+.rc-hamburger:hover { background: rgba(255, 255, 255, .12); }
+.rc-brand { display: flex; align-items: center; gap: 10px; margin-left: 4px; }
+.rc-brand-logo {
+  height: 32px; width: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-brand-blue); color: #fff;
+}
+.rc-brand-name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.rc-brand-empresa {
+  font-size: 12px; font-weight: 400; opacity: .7;
+  padding-left: 12px; margin-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, .2);
+}
+.rc-navbar-icon {
+  display: flex; align-items: center; justify-content: center;
+  height: 36px; width: 36px;
+  border: 0; border-radius: 50%;
+  background: transparent; color: #fff;
+  cursor: pointer; transition: background .15s;
+}
+.rc-navbar-icon:hover { background: rgba(255, 255, 255, .12); }
+
+/* Selector de empresa dentro del navbar */
+.rc-empresa-select {
+  display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .15);
+  color: #fff; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: background .15s;
+  max-width: 220px;
+}
+.rc-empresa-select:hover { background: rgba(255, 255, 255, .18); }
+.rc-empresa-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.rc-avatar-btn {
+  height: 34px; width: 34px; border-radius: 50%;
+  border: 0; cursor: pointer;
+  background: var(--color-brand-blue); color: #fff;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── Cuerpo (sidebar + contenido) ── */
+.rc-body { display: flex; flex: 1; min-height: 0; }
+
+/* El componente Sidebar de la librería se monta aquí; le damos transición */
+.rc-sidebar-wrap {
+  flex-shrink: 0;
+  transition: width .2s ease, margin-left .2s ease;
+  overflow: hidden;
+}
+.rc-sidebar-wrap.collapsed { margin-left: 0; }
+
+.rc-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 24px 28px 64px;
+  background: var(--bg-page);
+}
+
+/* ── Sidebar: perfil de usuario en el brand ── */
+.rc-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px;
+}
+.rc-user-avatar {
+  flex-shrink: 0;
+  height: 36px; width: 36px; border-radius: 50%;
+  background: var(--color-brand-blue); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+}
+.rc-user-info { min-width: 0; line-height: 1.2; }
+.rc-user-name { font-size: 13px; font-weight: 600; color: var(--fg1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-user-email { font-size: 11px; color: var(--fg3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Footer del sidebar: cerrar sesión */
+.rc-logout {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-surface);
+  color: var(--color-danger);
+  font-size: 13px; font-weight: 500; font-family: var(--font-sans);
+  cursor: pointer; transition: background .15s;
+}
+.rc-logout:hover { background: var(--color-danger-bg-light); }
+
+/* ── Helpers de layout ── */
+.rc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rc-stack { display: flex; flex-direction: column; gap: 12px; }
+.rc-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.rc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rc-grid-3-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+@media (max-width: 1100px) {
+  .rc-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .rc-grid-3, .rc-grid-3-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .rc-grid-4, .rc-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ── Login ── */
+.rc-login-page {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--color-gray-100), var(--bg-page));
+}
+.rc-login-card {
+  width: 100%; max-width: 880px;
+  display: flex;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md, 14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+.rc-login-form { flex: 1; padding: 44px 40px; }
+.rc-login-brand-panel {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 40px;
+  background: linear-gradient(150deg, var(--color-brand-blue), var(--color-brand-blue-mui));
+  color: #fff;
+}
+.rc-login-brand-logo {
+  height: 84px; width: 84px; border-radius: 22px;
+  background: rgba(255, 255, 255, .18);
+  display: flex; align-items: center; justify-content: center;
+}
+@media (max-width: 720px) {
+  .rc-login-brand-panel { display: none; }
+}
+
+/* Detalle de día / barras en dashboard */
+.rc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rc-table th {
+  text-align: left; padding: 8px; font-weight: 500;
+  color: var(--fg3); border-bottom: 1px solid var(--border);
+}
+.rc-table td { padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); }
+.rc-table tr:last-child td { border-bottom: 0; }
+.rc-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.rc-bar-track { width: 100%; height: 8px; border-radius: 9999px; background: var(--color-gray-200); overflow: hidden; }
+.rc-bar-fill { height: 8px; border-radius: 9999px; background: linear-gradient(90deg, var(--color-danger), var(--color-warning)); }
+
+.rc-legend-dot { height: 10px; width: 10px; border-radius: 50%; display: inline-block; }
